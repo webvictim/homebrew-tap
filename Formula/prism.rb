@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "a48fd486836183db67168c492ecf496ed9dd4e079a67a160547919fe753afcca"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "6efaed609196a56e60f758a1632dee95b43a707c40ad5894577ae78d79413867"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,15 +15,14 @@ class Prism < Formula
 
   def caveats
     <<~EOS
-      New in 0.5.0: the tenant's token quota in "prism usage",
-      "prism status" and "prism doctor", read with your tsh login.
+      New in 0.6.0: Claude runs at the effort your client asks for
+      ("prism config set anthropic_max_effort medium" caps it), Kimi
+      and GLM think in Pi, and Pi lists only the models the cluster
+      serves.
 
-      If Claude Code's status line is statusline
-      (ryanclark/tap/statusline), "prism claude" shows the quota there
-      too. "(tsh login expired)" or "(stale)" means run "tsh login"
-      again. "prism setup statusline --remove" undoes it.
-
-      Run "prism down && prism up" so the daemon starts reading it.
+      A service installed with "prism install" now restarts into an
+      upgrade by itself. This upgrade still needs
+      "prism down && prism up" once.
     EOS
   end
 
