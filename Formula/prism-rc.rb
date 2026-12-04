@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0-rc.1.tar.gz"
-  version "1.0.0-rc.1"
-  sha256 "e731026b475bb78fefcd0335c06b1e1f443265b9b86e5e8ddb1ba45d6fdf4ed7"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0-rc.2.tar.gz"
+  version "1.0.0-rc.2"
+  sha256 "5630cf6efc88fc17370409f83b766ffb64053b45cd9d233f81bc17a3dfa399f4"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -20,7 +20,10 @@ class PrismRc < Formula
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
 
-      New in 1.0.0-rc.1: prism can record your agent sessions in Teleport
+      New in 1.0.0-rc.2: "prism up" logs you in for 30 hours rather than
+      tsh's 12, and statusline recovers when the prism it ran is gone.
+
+      New in 1.0: prism can record your agent sessions in Teleport
       Beams. It is off until you switch it on with "prism setup beams", so
       upgrading changes nothing about where your inference goes. A machine
       that recorded under a 1.0 beta with your tsh login keeps recording.
