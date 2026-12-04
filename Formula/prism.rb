@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v0.6.2.tar.gz"
-  sha256 "f327920c85c9f83955afdbf96f91aef2fd12b67a4d9cb2376f69eb2b02d489b8"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v0.6.3.tar.gz"
+  sha256 "c083a5ddd4d4ef5d54024b8551c49acaa665a81178d651ec206e35c93f25fd71"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,8 +15,9 @@ class Prism < Formula
 
   def caveats
     <<~EOS
-      New in 0.6.2: prism's tctl calls work on a machine that also runs a
-      Teleport agent, and "prism doctor" reads the right logs under systemd.
+      New in 0.6.3: the quota is read every 2 minutes even while idle,
+      forward-proxy mode no longer loses a connection's first bytes, and
+      cache reads are counted for chat/completions requests.
 
       On a machine set up for tbot, run "prism tbot label" once, so a
       reset on another machine with the same short hostname can't delete
