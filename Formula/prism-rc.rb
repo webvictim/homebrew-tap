@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0-rc.2.tar.gz"
-  version "1.0.0-rc.2"
-  sha256 "5630cf6efc88fc17370409f83b766ffb64053b45cd9d233f81bc17a3dfa399f4"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0-rc.3.tar.gz"
+  version "1.0.0-rc.3"
+  sha256 "ab5ff3725870f9067a9cfb8bb422fcb2bf124b1368ff81c5b458dfca8b9da0bc"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -20,8 +20,9 @@ class PrismRc < Formula
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
 
-      New in 1.0.0-rc.2: "prism up" logs you in for 30 hours rather than
-      tsh's 12, and statusline recovers when the prism it ran is gone.
+      New in 1.0.0-rc.3: beams are no longer left running unended,
+      "prism beam end" ends only this repository's beams, and a
+      config.json that doesn't parse stops the daemon.
 
       New in 1.0: prism can record your agent sessions in Teleport
       Beams. It is off until you switch it on with "prism setup beams", so
