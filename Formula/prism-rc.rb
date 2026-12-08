@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0-rc.4.tar.gz"
-  version "1.0.0-rc.4"
-  sha256 "5e9cffa4ad7bbd828b00262d01d40b070f7f49800c9c78c63548f8930fcdca22"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0.tar.gz"
+  version "1.0.0"
+  sha256 "0c3c76e9b3d4c05166d8d593e56cd7466382988e528762af1065d31057b4516b"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -20,9 +20,8 @@ class PrismRc < Formula
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
 
-      New in 1.0.0-rc.4: tsh mode no longer fails every request with
-      "invalid session" after logging in to Teleport again, and Pi on
-      Claude models no longer fails after a tool is enabled mid-session.
+      New in 1.0.0: Pi no longer shows none of prism's models after its
+      catalog refreshes with values Pi refuses in models.json.
 
       New in 1.0: prism can record your agent sessions in Teleport
       Beams. It is off until you switch it on with "prism setup beams", so

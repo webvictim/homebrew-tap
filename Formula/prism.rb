@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v0.6.3.tar.gz"
-  sha256 "c083a5ddd4d4ef5d54024b8551c49acaa665a81178d651ec206e35c93f25fd71"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "0c3c76e9b3d4c05166d8d593e56cd7466382988e528762af1065d31057b4516b"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,13 +15,15 @@ class Prism < Formula
 
   def caveats
     <<~EOS
-      New in 0.6.3: the quota is read every 2 minutes even while idle,
-      forward-proxy mode no longer loses a connection's first bytes, and
-      cache reads are counted for chat/completions requests.
+      New in 1.0: prism can record your agent sessions in Teleport
+      Beams. It is off until you switch it on, so upgrading changes nothing
+      about where your inference goes. To switch it on, run
+      "prism move <cluster>" (to the central Beams tenant) or
+      "prism setup beams" (the cluster prism already uses).
 
-      On a machine set up for tbot, run "prism tbot label" once, so a
-      reset on another machine with the same short hostname can't delete
-      this one's bot. "prism doctor" reminds you until it's done.
+      Also fixed: Pi showing none of prism's models after its catalog
+      refreshed, Pi on Claude models after a tool is enabled mid-session,
+      and tsh mode failing with "invalid session" after a new login.
 
       A service installed with "prism install" restarts into this version
       by itself; otherwise run "prism down && prism up".
