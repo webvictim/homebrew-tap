@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "0c3c76e9b3d4c05166d8d593e56cd7466382988e528762af1065d31057b4516b"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "600b2857348450cd7f644e7b66903d90e7475b3afb2477de3416d6121234b5f9"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,15 +15,11 @@ class Prism < Formula
 
   def caveats
     <<~EOS
-      New in 1.0: prism can record your agent sessions in Teleport
-      Beams. It is off until you switch it on, so upgrading changes nothing
-      about where your inference goes. To switch it on, run
-      "prism move <cluster>" (to the central Beams tenant) or
-      "prism setup beams" (the cluster prism already uses).
-
-      Also fixed: Pi showing none of prism's models after its catalog
-      refreshed, Pi on Claude models after a tool is enabled mid-session,
-      and tsh mode failing with "invalid session" after a new login.
+      New in 1.1: in tsh mode, a lapsed Teleport login no longer opens
+      your browser by surprise. prism stops its tunnels, and your agent
+      shows a login link (or run "prism login"). Set
+      "prism config set auto_login true" to have prism open the browser
+      and hold the request instead.
 
       A service installed with "prism install" restarts into this version
       by itself; otherwise run "prism down && prism up".

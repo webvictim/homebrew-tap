@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.0.0.tar.gz"
-  version "1.0.0"
-  sha256 "0c3c76e9b3d4c05166d8d593e56cd7466382988e528762af1065d31057b4516b"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.1.0.tar.gz"
+  version "1.1.0"
+  sha256 "600b2857348450cd7f644e7b66903d90e7475b3afb2477de3416d6121234b5f9"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -20,14 +20,11 @@ class PrismRc < Formula
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
 
-      New in 1.0.0: Pi no longer shows none of prism's models after its
-      catalog refreshes with values Pi refuses in models.json.
-
-      New in 1.0: prism can record your agent sessions in Teleport
-      Beams. It is off until you switch it on with "prism setup beams", so
-      upgrading changes nothing about where your inference goes. A machine
-      that recorded under a 1.0 beta with your tsh login keeps recording.
-      "prism move <cluster>" moves this machine to another cluster.
+      New in 1.1: in tsh mode, a lapsed Teleport login no longer opens
+      your browser by surprise. prism stops its tunnels, and your agent
+      shows a login link (or run "prism login"). Set
+      "prism config set auto_login true" to have prism open the browser
+      and hold the request instead.
 
       Run "prism down && prism up" once after switching to prism-rc; after
       that, upgrades restart the daemon by themselves.
