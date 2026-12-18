@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.1.1.tar.gz"
-  version "1.1.1"
-  sha256 "5f7ad936629b4884e1e02284b0a68409c4ce76e51dc8ef59d8468591dc78f61b"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.0.tar.gz"
+  version "1.2.0"
+  sha256 "99c9e59018793f73c36ccbac93a8577503d6cf31f5a8bdcaf985d0bb4cdb7a67"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -19,6 +19,12 @@ class PrismRc < Formula
   def caveats
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
+
+      New in 1.2: a circuit breaker. When requests the gateway refuses
+      (each charged its whole max_tokens) add up to 500k output tokens
+      within 10 minutes, prism stops sending inference and says why,
+      until "prism breaker reset". Also fixes Claude Code 2.1.352+ having
+      every request refused once and charged for it.
 
       New in 1.1.1: "prism doctor" warns when the daemon still runs an
       older version, or when prism and prism-rc are both installed.
