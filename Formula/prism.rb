@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "600b2857348450cd7f644e7b66903d90e7475b3afb2477de3416d6121234b5f9"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "5f7ad936629b4884e1e02284b0a68409c4ce76e51dc8ef59d8468591dc78f61b"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,6 +15,9 @@ class Prism < Formula
 
   def caveats
     <<~EOS
+      New in 1.1.1: "prism doctor" warns when the daemon still runs an
+      older version, or when prism and prism-rc are both installed.
+
       New in 1.1: in tsh mode, a lapsed Teleport login no longer opens
       your browser by surprise. prism stops its tunnels, and your agent
       shows a login link (or run "prism login"). Set
