@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "99c9e59018793f73c36ccbac93a8577503d6cf31f5a8bdcaf985d0bb4cdb7a67"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "54267faa23ad1c94fe855710f08365d54ef5b7fb95decb8ce593d2620b035e90"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,6 +15,11 @@ class Prism < Formula
 
   def caveats
     <<~EOS
+      New in 1.2.1: statusline shows the tenant's quota only in Claude Code
+      sessions through prism ("prism claude", or a shell that ran
+      "prism env"); the others show your claude.ai limits again. For every
+      session, run "prism setup statusline --all-sessions".
+
       New in 1.2: a circuit breaker. When requests the gateway refuses
       (each charged its whole max_tokens) add up to 500k output tokens
       within 10 minutes, prism stops sending inference and says why,
