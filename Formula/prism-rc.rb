@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.1.tar.gz"
-  version "1.2.1"
-  sha256 "54267faa23ad1c94fe855710f08365d54ef5b7fb95decb8ce593d2620b035e90"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.2.tar.gz"
+  version "1.2.2"
+  sha256 "1aa67be3e7357376dbf8855e0d582b895eee7d8e35cd41d2540b18416c2af36b"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -19,6 +19,10 @@ class PrismRc < Formula
   def caveats
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
+
+      New in 1.2.2: sessions recorded in a beam keep working when your
+      Teleport login expires, instead of getting 502 errors, and you're
+      warned up to an hour before it does.
 
       New in 1.2.1: statusline shows the tenant's quota only in Claude Code
       sessions through prism ("prism claude", or a shell that ran
