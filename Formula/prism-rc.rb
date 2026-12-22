@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.2.tar.gz"
-  version "1.2.2"
-  sha256 "1aa67be3e7357376dbf8855e0d582b895eee7d8e35cd41d2540b18416c2af36b"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.3.tar.gz"
+  version "1.2.3"
+  sha256 "ad2b501ef54cad9bb73d154917ac3a4efe967600967ab85b0d58974ca1f4ddbe"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -19,6 +19,9 @@ class PrismRc < Formula
   def caveats
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
+
+      New in 1.2.3: "prism login" renews a Teleport login that hasn't
+      expired yet, as the warning before it expires tells you to.
 
       New in 1.2.2: sessions recorded in a beam keep working when your
       Teleport login expires, instead of getting 502 errors, and you're
