@@ -1,8 +1,8 @@
 class Prism < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.4.tar.gz"
-  sha256 "15f971c1a293f0495872c51e875c7623d9942a23e7fe849588d484ef9e83ecc8"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.5.tar.gz"
+  sha256 "5daa0b98608dba74ae13cd5d20a2dcdb2af92d84cd25e5c1c0e748a0a71b879f"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -15,6 +15,11 @@ class Prism < Formula
 
   def caveats
     <<~EOS
+      New in 1.2.5: Claude Code 2.1.356 no longer stops all inference on a
+      cluster without Opus 5.6, its default model. The circuit breaker
+      ignores requests for a model the cluster doesn't serve, which are
+      free.
+
       New in 1.2.4: "prism tbot reset" no longer wipes a working identity
       when the cluster refuses a delete, "--help" never acts, and commands
       stop at an argument they don't understand (a script passing one will
