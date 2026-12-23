@@ -1,9 +1,9 @@
 class PrismRc < Formula
   desc "Route local AI traffic through Teleport-managed LLM gateways (all releases)"
   homepage "https://github.com/webvictim/prism"
-  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.3.tar.gz"
-  version "1.2.3"
-  sha256 "ad2b501ef54cad9bb73d154917ac3a4efe967600967ab85b0d58974ca1f4ddbe"
+  url "https://github.com/webvictim/prism/archive/refs/tags/v1.2.4.tar.gz"
+  version "1.2.4"
+  sha256 "15f971c1a293f0495872c51e875c7623d9942a23e7fe849588d484ef9e83ecc8"
   license "Apache-2.0"
   head "https://github.com/webvictim/prism.git", branch: "main"
 
@@ -19,6 +19,13 @@ class PrismRc < Formula
   def caveats
     <<~EOS
       prism-rc tracks every prism release, release candidates included.
+
+      New in 1.2.4: "prism tbot reset" no longer wipes a working identity
+      when the cluster refuses a delete, "--help" never acts, and commands
+      stop at an argument they don't understand (a script passing one will
+      now fail). Launches no longer hang on a dead network, or fail in a
+      directory with a non-ASCII path. A stray TELEPORT_PROXY can't send
+      tbot to another cluster.
 
       New in 1.2.3: "prism login" renews a Teleport login that hasn't
       expired yet, as the warning before it expires tells you to.
@@ -37,15 +44,6 @@ class PrismRc < Formula
       within 10 minutes, prism stops sending inference and says why,
       until "prism breaker reset". Also fixes Claude Code 2.1.352+ having
       every request refused once and charged for it.
-
-      New in 1.1.1: "prism doctor" warns when the daemon still runs an
-      older version, or when prism and prism-rc are both installed.
-
-      New in 1.1: in tsh mode, a lapsed Teleport login no longer opens
-      your browser by surprise. prism stops its tunnels, and your agent
-      shows a login link (or run "prism login"). Set
-      "prism config set auto_login true" to have prism open the browser
-      and hold the request instead.
 
       Run "prism down && prism up" once after switching to prism-rc; after
       that, upgrades restart the daemon by themselves.
